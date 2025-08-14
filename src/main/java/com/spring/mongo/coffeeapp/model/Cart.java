@@ -1,0 +1,29 @@
+package com.spring.mongo.coffeeapp.model;
+
+import com.spring.mongo.coffeeapp.dto.request.CartItemDTO;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Data
+@NoArgsConstructor
+@Document(collection = "carts")
+public class Cart {
+    @Id
+    private String id;
+    @Indexed(unique = true)
+    private String userId;
+    private List<CartItemDTO> items = new ArrayList<>();
+    private LocalDateTime lastUpdated;
+
+    public Cart(String userId) {
+        this.userId = userId;
+        this.lastUpdated = LocalDateTime.now();
+    }
+}
